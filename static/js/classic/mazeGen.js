@@ -1,0 +1,2 @@
+
+// Stub for Maze Generator

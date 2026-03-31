@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoViz — Algorithm Visualizer</title>
+    <meta name="description" content="Interactive algorithm visualizer with sorting, graph, and classic CS algorithm animations.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/controls.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/visualizer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modals.css') }}">
+</head>
+<body>
+
+<div class="app-root">
+
+  <!-- ═══════════════════ TOP HEADER ROW 1 ═══════════════════ -->
+  <div class="top-bar-1">
+    <div class="breadcrumb">
+      <span id="breadcrumb-category">Sorting</span>
+      <span class="bc-sep">›</span>
+      <span id="breadcrumb-algo">Bubble Sort</span>
+      <span class="bc-chevron">▾</span>
+    </div>
+    <div class="header-right-actions">
+      <button class="hdr-btn" id="fork-btn">⑂ Fork</button>
+      <button class="hdr-btn" id="share-btn">⬆ Share</button>
+      <button class="hdr-btn" id="fullscreen-btn">⛶ Fullscreen</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TOP CONTROLS ROW 2 ═══════════════════ -->
+  <div class="top-bar-2">
+    <div class="tb2-left">
+      <button class="hdr-btn auth-btn" id="signin-btn">◎ Sign In</button>
+      <select class="lang-selector" id="lang-selector">
+        <option value="javascript">★ JavaScript</option>
+        <option value="python">★ Python</option>
+        <option value="java">★ Java</option>
+        <option value="c">★ C</option>
+        <option value="cpp">★ C++</option>
+      </select>
+    </div>
+    <div class="tb2-right">
+      <button id="btn-build" class="ctrl-btn build-btn">⚒ Build</button>
+      <button id="btn-play" class="ctrl-btn play-btn">▶ Play</button>
+      <button id="btn-prev" class="ctrl-btn nav-btn">‹</button>
+      <div class="step-counter-wrap">
+        <div class="step-progress-bg" id="step-progress-bg"></div>
+        <span id="step-display">0 / 0</span>
+      </div>
+      <button id="btn-next" class="ctrl-btn nav-btn">›</button>
+      <label class="speed-label">Speed</label>
+      <input type="range" id="speed-slider" class="speed-slider" min="1" max="100" value="50">
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 3-PANEL BODY ═══════════════════ -->
+  <div class="main-body">
+
+    <!-- ─────── LEFT SIDEBAR ─────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search ...">
+      </div>
+
+      <nav class="algo-nav" id="algo-nav">
+
+        <details class="algo-category" open>
+          <summary><span>Sorting</span><span class="cat-arrow">›</span></summary>
+          <ul>
+            <li data-algo="bubble" data-cat="Sorting" class="algo-item active">Bubble Sort</li>
+            <li data-algo="selection" data-cat="Sorting" class="algo-item">Selection Sort</li>
+            <li data-algo="insertion" data-cat="Sorting" class="algo-item">Insertion Sort</li>
+            <li data-algo="merge" data-cat="Sorting" class="algo-item">Merge Sort</li>
+            <li data-algo="quick" data-cat="Sorting" class="algo-item">Quick Sort</li>
+            <li data-algo="heap" data-cat="Sorting" class="algo-item">Heap Sort</li>
+          </ul>
+        </details>
+
+        <details class="algo-category">
+          <summary><span>Graph Algorithms</span><span class="cat-arrow">›</span></summary>
+          <ul>
+            <li data-algo="bfs" data-cat="Graph Algorithms" class="algo-item">BFS</li>
+            <li data-algo="dfs" data-cat="Graph Algorithms" class="algo-item">DFS</li>
+            <li data-algo="dijkstra" data-cat="Graph Algorithms" class="algo-item">Dijkstra's</li>
+            <li data-algo="bellman" data-cat="Graph Algorithms" class="algo-item">Bellman-Ford</li>
+            <li data-algo="astar" data-cat="Graph Algorithms" class="algo-item">A* Pathfinding</li>
+          </ul>
+        </details>
+
+        <details class="algo-category" open>
+          <summary><span>Backtracking</span><span class="cat-arrow">›</span></summary>
+          <ul>
+            <li data-algo="nqueens" data-cat="Backtracking" class="algo-item">N-Queens Problem</li>
+            <li data-algo="sudoku" data-cat="Backtracking" class="algo-item">Sudoku Solver</li>
+          </ul>
+        </details>
+
+        <details class="algo-category">
+          <summary><span>Dynamic Programming</span><span class="cat-arrow">›</span></summary>
+          <ul>
+            <li data-algo="knapsack" data-cat="Dynamic Programming" class="algo-item">0/1 Knapsack</li>
+          </ul>
+        </details>
+
+        <details class="algo-category">
+          <summary><span>Classic Problems</span><span class="cat-arrow">›</span></summary>
+          <ul>
+            <li data-algo="hanoi" data-cat="Classic Problems" class="algo-item">Tower of Hanoi</li>
+            <li data-algo="maze" data-cat="Classic Problems" class="algo-item">Maze Solver</li>
+            <li data-algo="multistage" data-cat="Classic Problems" class="algo-item">Multistage Graph</li>
+          </ul>
+        </details>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="scratch-paper">
+          <span>&lt;/&gt; Scratch Paper</span>
+          <span class="cat-arrow">▾</span>
+        </div>
+        <div class="sidebar-links">
+          <a href="#">⊖ API Reference</a>
+          <a href="#">⑂ Fork me on GitHub</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─────── CENTER VISUALIZER ─────── -->
+    <main class="center-panel" id="center-panel">
+
+      <!-- Visualization panels (stacked inside center) -->
+      <div class="viz-panels" id="viz-panels">
+
+        <!-- Primary viz panel -->
+        <div class="viz-section" id="viz-section-1">
+          <div class="viz-header">
+            <span id="viz-title-1">Array</span>
+            <div class="viz-header-actions">
+              <button class="viz-mini-btn" id="btn-generate" title="Random Data">🎲</button>
+              <button class="viz-mini-btn" id="btn-reset" title="Reset">↺</button>
+              <div class="slider-inline">
+                <label>Size:</label>
+                <input type="range" id="size-slider" min="5" max="80" value="30">
+                <span id="size-val">30</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="main-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats-bar">
+          <span>Steps: <b id="stat-steps">0</b></span>
+          <span>Comparisons: <b id="stat-comps">0</b></span>
+          <span>Swaps: <b id="stat-swaps">0</b></span>
+          <span class="complexity-inline">Best: <b id="comp-best">—</b> | Avg: <b id="comp-avg">—</b> | Worst: <b id="comp-worst">—</b></span>
+        </div>
+
+      </div>
+
+      <!-- Progress Log (bottom of center) -->
+      <div class="progress-panel" id="progress-panel">
+        <div class="progress-header">
+          <span>Progress</span>
+          <button id="clear-log" class="viz-mini-btn" title="Clear log">✕</button>
+        </div>
+        <div class="progress-log" id="progress-log">
+          <span class="log-placeholder">Run an algorithm to see step-by-step progress here...</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ─────── RIGHT CODE PANEL ─────── -->
+    <aside class="code-panel" id="code-panel">
+
+      <div class="code-tabs" id="code-tabs">
+        <button class="code-tab active" data-tab="readme">README.md</button>
+        <button class="code-tab" data-tab="code">code.js</button>
+        <button class="code-tab tab-add" id="quiz-tab-btn" title="Take Quiz">+ Quiz</button>
+      </div>
+
+      <!-- README tab -->
+      <div class="tab-content" id="tab-readme">
+        <div class="readme-content" id="readme-content">
+          <h2>Bubble Sort</h2>
+          <p>Bubble Sort repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.</p>
+          <h3>Complexity</h3>
+          <table>
+            <tr><td>Best</td><td><code>O(n)</code></td></tr>
+            <tr><td>Average</td><td><code>O(n²)</code></td></tr>
+            <tr><td>Worst</td><td><code>O(n²)</code></td></tr>
+            <tr><td>Space</td><td><code>O(1)</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Code tab -->
+      <div class="tab-content hidden" id="tab-code">
+        <div class="prominent-complexity" id="prominent-complexity">
+          <span>Best: <b id="pc-best">—</b></span>
+          <span>Avg: <b id="pc-avg">—</b></span>
+          <span>Worst: <b id="pc-worst">—</b></span>
+        </div>
+        <div class="editor-wrap">
+          <textarea id="code-editor"></textarea>
+        </div>
+      </div>
+
+      <!-- Code panel footer -->
+      <div class="code-panel-footer">
+        <span>AlgoViz</span>
+        <button id="export-webm" class="hdr-btn" title="Export WebM">🎥 Export</button>
+      </div>
+
+    </aside>
+
+  </div><!-- /.main-body -->
+</div><!-- /.app-root -->
+
+<!-- ═══════ MODALS ═══════ -->
+<div id="quiz-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Quick Quiz</h3>
+      <button id="close-quiz" class="modal-close">✕</button>
+    </div>
+    <p id="quiz-question" class="quiz-q"></p>
+    <div class="quiz-options" id="quiz-options"></div>
+    <p id="quiz-feedback" class="quiz-feedback"></p>
+  </div>
+</div>
+
+<div id="leaderboard-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🏆 Leaderboard</h3>
+      <button id="close-leaderboard" class="modal-close">✕</button>
+    </div>
+    <ul id="leaderboard-list" class="lb-list"></ul>
+  </div>
+</div>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+<script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pseudocode.js') }}"></script>
+<script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/sorting/renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/bubbleSort.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/selectionSort.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/insertionSort.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/mergeSort.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/quickSort.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sorting/heapSort.js') }}"></script>
+
+<!-- Graph & Renderers -->
+<script src="{{ url_for('static', filename='js/renderers/graphRenderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderers/gridRenderer.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/algorithms/bfs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/algorithms/dfs.js') }}"></script>
+
+<!-- Backtracking Algorithms -->
+<script src="{{ url_for('static', filename='js/algorithms/nqueens.js') }}"></script>
+<script src="{{ url_for('static', filename='js/algorithms/sudoku.js') }}"></script>
+<script src="{{ url_for('static', filename='js/classic/hanoi.js') }}"></script>
+<script src="{{ url_for('static', filename='js/classic/knapsack.js') }}"></script>
+<script src="{{ url_for('static', filename='js/classic/mazeGen.js') }}"></script>
+<script src="{{ url_for('static', filename='js/classic/multistageGraph.js') }}"></script>
+
+<script src="{{ url_for('static', filename='features/comparison.js') }}"></script>
+<script src="{{ url_for('static', filename='features/quiz.js') }}"></script>
+<script src="{{ url_for('static', filename='features/leaderboard.js') }}"></script>
+<script src="{{ url_for('static', filename='features/export.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

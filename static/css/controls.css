@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════
+   CONTROLS.CSS — Buttons & inputs
+═══════════════════════════════════ */
+
+/* ── Shared base button ── */
+.hdr-btn {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hdr-btn:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-white);
+  border-color: var(--text-secondary);
+}
+
+/* Auth button variant */
+.auth-btn { gap: 5px; }
+
+/* ── Main control buttons (top bar 2) ── */
+.ctrl-btn {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.build-btn {
+  background: transparent;
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+}
+.build-btn:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-white);
+}
+
+.play-btn {
+  background: var(--accent-green);
+  color: #000;
+  font-weight: 700;
+}
+.play-btn:hover { background: #27ae60; }
+.play-btn.paused {
+  background: var(--accent-orange);
+}
+
+.nav-btn {
+  background: transparent;
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+  padding: 5px 8px;
+  font-size: 14px;
+}
+.nav-btn:hover { color: var(--text-white); background: var(--bg-sidebar-hover); }
+
+/* ── Visualizer mini buttons ── */
+.viz-mini-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  padding: 2px 7px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.viz-mini-btn:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-white);
+  border-color: var(--text-secondary);
+}
+
+/* Size slider inline */
+.slider-inline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.slider-inline input[type=range] {
+  width: 80px;
+  accent-color: var(--accent-blue);
+  cursor: pointer;
+}
+#size-val { min-width: 20px; color: var(--text-white); }
